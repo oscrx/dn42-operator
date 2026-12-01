@@ -16,8 +16,8 @@
 
 FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build
 # renovate: datasource=github-tags depName=CZ-NIC/bird
-ARG BIRD_TAG=v2.20.0
-ARG BIRD_COMMIT=0355729c3a546c910e20bcde423bf36da901f8b5
+ARG BIRD_TAG=v2.20.1
+ARG BIRD_COMMIT=ec2e18691f4af3c952d0bce9f242c53656399d6d
 RUN apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends \
       ca-certificates git build-essential autoconf flex bison \
