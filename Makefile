@@ -4,7 +4,7 @@ BIRD_IMG     ?= dn42-bird:dev
 
 # Pinned, and kept in step with ci.yaml by Renovate. Both are run from source
 # with this repo's toolchain, as CI does.
-GOLANGCI_LINT_VERSION ?= v2.15.0
+GOLANGCI_LINT_VERSION ?= v2.16.0
 CONTROLLER_GEN_VERSION ?= v0.23.0
 CONTROLLER_GEN ?= go run sigs.k8s.io/controller-tools/cmd/controller-gen@$(CONTROLLER_GEN_VERSION)
 
