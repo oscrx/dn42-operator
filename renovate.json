@@ -12,10 +12,20 @@
     "platformAutomerge is on, which hands the merge to GitHub so a PR lands the moment its last check goes green. This is only safe because the main ruleset marks every CI check required; without that GitHub would treat a PR as mergeable the instant it opened.",
     "Actions are pinned to commit SHAs. A tag like v7 is mutable, so a compromised or retagged action would land in this pipeline without any config change here. Renovate keeps the SHAs current and writes the version alongside as a comment.",
     "Base images are pinned to digests for the same reason: golang, distroless and debian:trixie-slim are rebuilt in place, so the bytes behind a tag change without any commit here.",
-    "gomodTidy is required because Renovate updates go.mod and go.sum with go get, which never prunes. CI fails on the tidy check otherwise."
+    "gomodTidy is required because Renovate updates go.mod and go.sum with go get, which never prunes. CI fails on the tidy check otherwise.",
+    "ignorePaths is config:recommended's list (from :ignoreModulesAndTests) without **/test/**: test/ holds the integration Dockerfile, whose golang must match go.mod's toolchain (make toolchain.verify), and the k3s image of the k3s test."
   ],
   "platformAutomerge": true,
   "postUpdateOptions": ["gomodTidy"],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/examples/**",
+    "**/__tests__/**",
+    "**/tests/**",
+    "**/__fixtures__/**"
+  ],
   "customManagers": [
     {
       "description": "The k3s image of the k3s test.",
