@@ -252,8 +252,12 @@ through and would hide the problem. Nothing else carries the mark, so real
 traffic is untouched. Replies come back however the far end routes to us.
 
 A target counts as broken when the probe through the peer connects but gets
-no answer within 1.5 s (or doesn't connect), while the control answers; one
-broken target makes the probe `Broken`. The verdict changes only after two
+no answer within 1.5 s while the control answers; one broken target makes
+the probe `Broken`. A connection through the peer that doesn't open at all
+isn't counted: the firewall this looks for lets the handshake through, so
+a lost SYN or SYN-ACK is some other fault, and with an anycast target the
+peer often reaches another instance than the control. Unicast targets
+(`--transit-targets`) make the two connections reach the same server. The verdict changes only after two
 probes in a row agree: re-probed after 5 minutes when a probe disagrees,
 hourly while broken or inconclusive, daily while healthy. It is kept in
 `status.transit` (`healthy`, `lastResult`, `message`, `probedAt`) and shown
