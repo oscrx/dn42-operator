@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 IMG=${IMG:-ghcr.io/oscrx/dn42-operator:dev}
 BIRD_IMG=${BIRD_IMG:-dn42-bird:dev}
-K3S=${K3S:-rancher/k3s:v1.34.1-k3s1}
+K3S=${K3S:-rancher/k3s:v1.37.4-k3s1}
 NET=dn42-k3s
 S=dn42-k3s-server A=dn42-k3s-a B=dn42-k3s-b
 
