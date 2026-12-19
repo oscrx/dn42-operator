@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # Linux integration tests: a real VRF, real WireGuard links and the BIRD from
 # the router's own image (images/bird). Build that first: make bird-image.
 # Run privileged (it creates links and network namespaces):
