@@ -73,8 +73,8 @@ bird:
     repository: ghcr.io/oscrx/bird2
     # The BIRD version (ghcr.io/oscrx/bird2 follows BIRD, not this chart).
     # Renovate keeps tag and digest current.
-    tag: "2.20.0"
-    digest: "sha256:53a4693a592e707f9dbb69163da01a75b5ea0f22fe6e50b3a05dae76573b9b7a"
+    tag: "2.20.1"
+    digest: "sha256:ec0c69a03613a4c2611f5272f607e55d027b1f37069ed2d4753ead2a0467b3bd"
     pullPolicy: IfNotPresent
 
   # bird.conf, from the bird.conf key of a ConfigMap. It must define the
