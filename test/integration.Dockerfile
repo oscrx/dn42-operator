@@ -4,7 +4,7 @@
 # Run privileged (it creates links and network namespaces):
 #   make integration
 ARG BIRD_IMAGE=dn42-bird:dev
-FROM docker.io/library/golang:1.27.5@sha256:4e7a11d248b16260caa034237b6215aeafa85cb8014fd8617b09f3456fd332ad AS go
+FROM docker.io/library/golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS go
 FROM ${BIRD_IMAGE}
 RUN apt-get update -qq \
  && apt-get install -y -qq --no-install-recommends wireguard-tools ca-certificates gcc libc6-dev >/dev/null \
