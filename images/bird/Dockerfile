@@ -14,7 +14,7 @@
 # iproute2 is for debugging (ip vrf, ip -d link) and the test's VRF init
 # container.
 
-FROM docker.io/library/debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747 AS build
+FROM docker.io/library/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS build
 # renovate: datasource=github-tags depName=CZ-NIC/bird
 ARG BIRD_TAG=v2.20.1
 ARG BIRD_COMMIT=ec2e18691f4af3c952d0bce9f242c53656399d6d
@@ -35,7 +35,7 @@ RUN autoreconf -i \
  && make -s install DESTDIR=/out \
  && /out/usr/sbin/bird --version
 
-FROM docker.io/library/debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
+FROM docker.io/library/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 ARG BIRD_TAG
 LABEL org.opencontainers.image.title="bird2" \
       org.opencontainers.image.version="${BIRD_TAG}" \
