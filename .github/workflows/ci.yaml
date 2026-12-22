@@ -79,7 +79,7 @@ jobs:
       # goinstall builds the linter from source with this repo's toolchain: a
       # prebuilt release compiled with an older Go refuses to run against a
       # newer go directive. The version stays pinned (and matches the Makefile).
-      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
+      - uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.16.0
           install-mode: goinstall
