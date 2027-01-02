@@ -185,8 +185,14 @@ type Check struct {
 }
 
 // Judge turns the checks into a result and a message. A target counts only
-// when the control answered: then the peer is broken for it unless the
-// forced attempt answered too. One broken target is enough (the targets
+// when the control answered. Only a stall through the peer is broken: the
+// connection opened, so the far end and the return path work, and our
+// packets after the handshake died, which is what a peer's stateful
+// firewall does. A handshake that doesn't complete through the peer says
+// nothing about that firewall (it never drops a SYN or a SYN-ACK it lets
+// through the other way): the SYN or the reply got lost on the way, and
+// with an anycast target the peer may well reach another instance than the
+// control did. It isn't counted. One broken target is enough (the targets
 // whose replies happen to come back through the same peer can't show the
 // problem); flapping is handled by requiring two results in a row.
 func Judge(checks []Check) (result, message string) {
@@ -201,6 +207,8 @@ func Judge(checks []Check) (result, message string) {
 		case c.Via.Outcome == OK:
 			ok++
 			parts = append(parts, fmt.Sprintf("%s: ok in %s (control %s)", c.Target, ms(c.Via.Took), ms(c.Control.Took)))
+		case c.Via.Outcome == NoConnect:
+			parts = append(parts, fmt.Sprintf("%s: %s via the peer after %s, not counted (control ok in %s)", c.Target, c.Via.Outcome, ms(c.Via.Took), ms(c.Control.Took)))
 		default:
 			broken++
 			parts = append(parts, fmt.Sprintf("%s: %s via the peer after %s, control ok in %s", c.Target, c.Via.Outcome, ms(c.Via.Took), ms(c.Control.Took)))

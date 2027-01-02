@@ -121,7 +121,9 @@ func TestJudge(t *testing.T) {
 	}{
 		{"all ok", []Check{{dns, ok, ok}, {web, ok, ok}}, dn42v1.TransitHealthy, "ok in 40ms"},
 		{"one stalls", []Check{{dns, ok, ok}, {web, stalled, ok}}, dn42v1.TransitBroken, "no reply via the peer after 1.54s, control ok in 40ms"},
-		{"no connect counts as broken", []Check{{dns, Attempt{Outcome: NoConnect}, ok}}, dn42v1.TransitBroken, "no connect"},
+		{"no connect: not counted", []Check{{dns, Attempt{Outcome: NoConnect, Took: 3 * time.Second}, ok}}, dn42v1.TransitInconclusive, "no connect via the peer after 3s, not counted"},
+		{"no connect beside an ok", []Check{{dns, Attempt{Outcome: NoConnect}, ok}, {web, ok, ok}}, dn42v1.TransitHealthy, "not counted"},
+		{"no connect beside a stall", []Check{{dns, Attempt{Outcome: NoConnect}, ok}, {web, stalled, ok}}, dn42v1.TransitBroken, "no reply via the peer"},
 		{"control failed: not counted", []Check{{dns, stalled, stalled}}, dn42v1.TransitInconclusive, "control failed"},
 		{"no routes", []Check{{dns, Attempt{Outcome: NoRoute}, Attempt{}}, {web, Attempt{Outcome: NoRoute}, Attempt{}}}, dn42v1.TransitInconclusive, "no route via the peer"},
 		{"route for one", []Check{{dns, Attempt{Outcome: NoRoute}, Attempt{}}, {web, ok, ok}}, dn42v1.TransitHealthy, "dns:[fd42:d42:d42:53::1]:53: no route"},
